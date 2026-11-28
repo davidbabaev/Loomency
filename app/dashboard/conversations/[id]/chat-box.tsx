@@ -1,13 +1,16 @@
 "use client"
 
-import { useState } from "react"
+import { startTransition, useState } from "react"
 import { sendTestMessage } from "./actions";
+import { useRouter } from "next/navigation";
 
 export default function ChatBox({conversationId} : {conversationId: number}){
     const [input, setInput] = useState("");
     const [reply, setReply] = useState("");
     const [error, setError] = useState("");
     const [isRunning, setIsRunning] = useState(false);
+
+    const router = useRouter();
 
     async function handleSend(e: React.SubmitEvent<HTMLFormElement>){
         e.preventDefault();
@@ -24,7 +27,15 @@ export default function ChatBox({conversationId} : {conversationId: number}){
         }
 
         setInput("");
+        router.refresh();
+
         await streamAgentReply();
+
+        startTransition(() => {
+            router.refresh();
+            setReply("");
+        })
+
         setIsRunning(false);
     }
 
@@ -55,13 +66,46 @@ export default function ChatBox({conversationId} : {conversationId: number}){
         const reader = response.body.getReader();
         const decoder = new TextDecoder();
 
+        let buffer = "";
+
         while(true){
             const {done, value} = await reader.read();
             if(done) break;
 
-            const chunk = decoder.decode(value, {stream: true});
-            console.log("chunk:", chunk);
+            buffer += decoder.decode(value, {stream: true})
+            
+            const events = buffer.split("\n\n");
+            buffer = events.pop() ?? "";
+
+            for (const rawEvent of events) {
+                // console.log("event:", rawEvent);
+                handleEvent(rawEvent);
+            }
         }
+    }
+
+    function handleEvent(rawEvent: string) {
+        let eventName = "";
+        let data = "";
+
+        for(const line of rawEvent.split("\n")) {
+            if(line.startsWith("event: ")) {
+                eventName = line.slice("event: ".length);
+            }
+            if(line.startsWith("data: ")) {
+                data = line.slice("data: ".length);
+            }
+        }
+
+        const payload = JSON.parse(data);
+
+        if(eventName === "text") {
+            setReply((previous) => previous + payload.text)
+        }
+        if(eventName === "error") {
+            setError(payload.message);
+        }
+
     }
 
     return (
