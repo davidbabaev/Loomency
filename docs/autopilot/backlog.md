@@ -1,0 +1,38 @@
+<!-- 
+    - "column" = a ## heading.
+    - "card" = a ### heading under it.
+    - a line starting with ## is a section title (I called it a "column").
+    - a line starting with ###, plus the text under it, is one task (I called it a "card").
+    - "moves" means cutting a task's lines from under one ## title and pasting them under another.
+ -->
+
+
+# Loomency — Backlog (Phase 3)
+
+Claude Code moves a task from Active to Awaiting review when it commits it.
+David moves it to Done after reviewing and merging.
+
+## Active
+
+### Style the conversation page as a real chat (16b)
+Customer on the left, agent and employee on the right, chat bubbles, auto-scroll to the newest message.
+
+### Tool: escalate_to_human (16d)
+Lets the agent hand a conversation to a real employee. Needs design decisions from David first.
+
+### Tool: schedule_callback (16d)
+Lets the agent book a time for the business to call the customer back. Needs design decisions from David first.
+
+### Tool: search_knowledge_base stub (16d)
+A placeholder tool that answers "not available yet"; filled in during Phase 5 (RAG).
+
+## By hand (David) — not for autopilot
+- 16c Prompt-engineering pass
+- 16e Guardrails: cost cap, maxErrors, retries, try/finally in the chat box
+- 17 The 14 test scenarios
+
+## Awaiting review
+
+## Done
+- 16 Chat page with live streaming
+- 16a Claude Code setup
