@@ -4,20 +4,26 @@ Tasks being worked on now. A task is removed only when it's finished. Git keeps 
 
 ## Tasks
 
-### Style the conversation page as a real chat (16b)
-- What: Make /dashboard/conversations/[id] look like a messaging app. Files: app/dashboard/conversations/[id]/page.tsx and chat-box.tsx. Layout and styling only.
-- Decisions:
-  - Customer messages: left-aligned bubbles. Agent and employee messages: right-aligned bubbles, with different colors for agent and employee. Keep a small sender label.
-  - The live streaming reply uses the same bubble style as a saved agent message, so nothing jumps when the saved message replaces it.
-  - Show each message's time (created_at) small and muted, as HH:MM.
-  - Auto-scroll to the newest message when the page loads and while the reply streams.
-  - The input and Send button stay at the bottom of the chat area.
-  - Tailwind only, matching the existing dark style. No new packages.
-  - Do NOT change any logic: handleSend, streamAgentReply, handleEvent, the server action and the stream route must stay exactly as they are.
-- Done when:
-  - The page reads like a chat: customer left, agent and employee right, readable at about 390px and 1280px wide.
-  - Sending a message still works end to end: it appears, the reply streams into an agent bubble, then the saved message replaces it with no jump or duplicate.
-  - npx tsc --noEmit and npm run lint pass.
-- Type: visual
-
 <!-- DECISIONS LOG (written by the agent during the run) -->
+
+### Style the conversation page as a real chat (16b) — branch ai/feat-chat-bubbles
+- Added a third file, `message-bubble.tsx`, next to page.tsx and chat-box.tsx. The saved
+  messages (server) and the streaming reply (client) both render it, so the two bubbles
+  cannot drift apart. The task named two files; one shared bubble was the only way to
+  guarantee "nothing jumps" without duplicating the classes.
+- The server-rendered message list is passed into ChatBox as `children` (the slot pattern
+  in node_modules/next/dist/docs/01-app/01-getting-started/05-server-and-client-components.md).
+  That lets the transcript and the streaming bubble share one scroll box with the composer
+  pinned under it. Data fetching stays in the server page; no logic was touched.
+- Colors: customer = zinc-800 on the left, agent = indigo-600 (the app's accent) on the
+  right, employee = emerald-700 on the right.
+- Time is built with padStart from the Date's own hours/minutes instead of
+  toLocaleTimeString, so the server-rendered output does not depend on a locale.
+  created_at is nullable in the schema, so the time can be empty; the time line keeps a
+  min-height so the bubble does not change height when the saved message replaces the
+  streamed one.
+- Added an empty state ("No messages yet.") for a conversation with no messages.
+- Auto-scroll is a useEffect that sets scrollTop = scrollHeight on the scroll box, re-run
+  when the saved messages or the streamed reply change.
+- Not verified in a browser: the page needs a logged-in employee and there is no browser
+  tool or test login available in this environment.

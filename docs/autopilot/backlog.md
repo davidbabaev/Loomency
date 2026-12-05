@@ -14,9 +14,6 @@ David moves it to Done after reviewing and merging.
 
 ## Active
 
-### Style the conversation page as a real chat (16b)
-Customer on the left, agent and employee on the right, chat bubbles, auto-scroll to the newest message.
-
 ### Tool: escalate_to_human (16d)
 Lets the agent hand a conversation to a real employee. Needs design decisions from David first.
 
@@ -32,6 +29,9 @@ A placeholder tool that answers "not available yet"; filled in during Phase 5 (R
 - 17 The 14 test scenarios
 
 ## Awaiting review
+
+### Style the conversation page as a real chat (16b) - branch ai/feat-chat-bubbles
+Customer on the left, agent and employee on the right, chat bubbles, auto-scroll to the newest message.
 
 ## Done
 - 16 Chat page with live streaming

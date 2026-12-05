@@ -1,16 +1,30 @@
 "use client"
 
-import { startTransition, useState } from "react"
+import { startTransition, useEffect, useRef, useState } from "react"
 import { sendTestMessage } from "./actions";
 import { useRouter } from "next/navigation";
+import MessageBubble from "./message-bubble";
 
-export default function ChatBox({conversationId} : {conversationId: number}){
+export default function ChatBox(
+    {conversationId, children} : {conversationId: number; children: React.ReactNode}
+){
     const [input, setInput] = useState("");
     const [reply, setReply] = useState("");
     const [error, setError] = useState("");
     const [isRunning, setIsRunning] = useState(false);
 
     const router = useRouter();
+
+    // the scrolling box around the messages, so we can keep it pinned to the bottom
+    const scrollRef = useRef<HTMLDivElement>(null);
+
+    // on load, when the saved messages change, and on every streamed chunk
+    useEffect(() => {
+        const container = scrollRef.current;
+        if(container){
+            container.scrollTop = container.scrollHeight;
+        }
+    }, [children, reply]);
 
     async function handleSend(e: React.SubmitEvent<HTMLFormElement>){
         e.preventDefault();
@@ -109,37 +123,43 @@ export default function ChatBox({conversationId} : {conversationId: number}){
     }
 
     return (
-        <div className="mt-8">
-            {/* && means if exsit show.. */}
-            {reply && (
-                <div className="mb-4 rounded-md border border-indigo-800 p-3">
-                    <p className="text-xs uppercase text-zinc-500">Agent</p>
-                    <p className="whitespace-pre-wrap">{reply}</p>
-                </div>
-            )}
+        <div className="mt-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-zinc-800">
+            <div
+                ref={scrollRef}
+                className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-4 sm:px-4"
+            >
+                {children}
 
-            {error && (
-                <p className="mb-4 rounded-md border border-red-800 p-3 text-red-400">{error}</p>
-            )}
+                {/* && means if exsit show.. */}
+                {reply && (
+                    <MessageBubble senderType="agent" text={reply} time="" />
+                )}
+            </div>
 
-            <form onSubmit={handleSend} className="flex gap-2" >
-                <input 
-                    className="flex-1 rounded-md border border-zinc-700 bg-transparent px-3 py-2"
-                    placeholder="Type message as the customer.."
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    disabled={isRunning}
-                />
-                <button
-                    className="rounded-md bg-indigo-500 px-4 py-2 font-semibold text-white disabled:opacity-50"
-                    disabled={isRunning}
-                    type="submit"
-                >
-                    {isRunning ? "Running..." : "Send"}
-                </button>
-            </form>
+            <div className="shrink-0 border-t border-zinc-800 px-3 py-3 sm:px-4">
+                {error && (
+                    <p className="mb-3 rounded-md border border-red-800 p-3 text-sm text-red-400">{error}</p>
+                )}
+
+                <form onSubmit={handleSend} className="flex gap-2" >
+                    <input 
+                        className="min-w-0 flex-1 rounded-full border border-zinc-700 bg-transparent px-4 py-2 text-sm placeholder:text-zinc-500 focus:border-indigo-500 focus:outline-none"
+                        placeholder="Type message as the customer.."
+                        value={input}
+                        onChange={(e) => setInput(e.target.value)}
+                        disabled={isRunning}
+                    />
+                    <button
+                        className="shrink-0 rounded-full bg-indigo-500 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-400 disabled:opacity-50"
+                        disabled={isRunning}
+                        type="submit"
+                    >
+                        {isRunning ? "Running..." : "Send"}
+                    </button>
+                </form>
+            </div>
 
         </div>
     )
 
-} 
+}
