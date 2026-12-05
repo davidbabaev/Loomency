@@ -132,7 +132,7 @@ export default function ChatBox(
 
                 {/* && means if exsit show.. */}
                 {reply && (
-                    <MessageBubble senderType="agent" text={reply} time="" />
+                    <MessageBubble senderType="agent" text={reply} time="" showLabel />
                 )}
             </div>
 
@@ -140,6 +140,11 @@ export default function ChatBox(
                 {error && (
                     <p className="mb-3 rounded-md border border-red-800 p-3 text-sm text-red-400">{error}</p>
                 )}
+
+                {/* the composer writes as the customer, so say so once, next to it */}
+                <p className="mb-2 text-xs text-zinc-500">
+                    Test mode — you&apos;re writing as the customer.
+                </p>
 
                 <form onSubmit={handleSend} className="flex gap-2" >
                     <input 

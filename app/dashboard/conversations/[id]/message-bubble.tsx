@@ -5,6 +5,8 @@ type MessageBubbleProps = {
     senderType: 'customer' | 'employee' | 'agent';
     text: string;
     time: string;
+    // false for the 2nd, 3rd.. message of a group, so the label shows once per group
+    showLabel: boolean;
 };
 
 const bubbleStyles = {
@@ -13,7 +15,7 @@ const bubbleStyles = {
     employee: 'rounded-br-sm bg-emerald-700 text-white',
 };
 
-export default function MessageBubble({senderType, text, time} : MessageBubbleProps){
+export default function MessageBubble({senderType, text, time, showLabel} : MessageBubbleProps){
     const isCustomer = senderType === 'customer';
 
     return (
@@ -21,10 +23,12 @@ export default function MessageBubble({senderType, text, time} : MessageBubblePr
             <div
                 className={`max-w-[85%] rounded-2xl px-3 py-2 shadow-sm sm:max-w-[75%] ${bubbleStyles[senderType]}`}
             >
-                <p className="text-[10px] font-medium uppercase tracking-wide opacity-70">
-                    {senderType}
-                </p>
-                <p className="mt-0.5 text-sm break-words whitespace-pre-wrap">
+                {showLabel && (
+                    <p className="mb-0.5 text-[10px] font-medium uppercase tracking-wide opacity-70">
+                        {senderType}
+                    </p>
+                )}
+                <p className="text-sm break-words whitespace-pre-wrap">
                     {text}
                 </p>
                 {/* min-h keeps the bubble's height even when there is no time yet */}

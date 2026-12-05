@@ -36,8 +36,8 @@ export default async function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <header className="border-b border-zinc-200 dark:border-zinc-800">
+      <body className="flex h-dvh flex-col">
+        <header className="shrink-0 border-b border-zinc-200 dark:border-zinc-800">
           <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
             <Link href={'/'} className="text-lg font-semibold">Loomency</Link>
             <div className="flex items-center gap-4 text-sm">

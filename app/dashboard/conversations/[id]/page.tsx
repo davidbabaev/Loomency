@@ -56,16 +56,33 @@ export default async function ConversationPage(
                     {messages.length === 0 ? (
                         <p className="text-sm text-zinc-500">No messages yet.</p>
                     ) : (
-                        <ul className="space-y-3">
-                            {messages.map((message) => (
-                                <li key={message.message_id}>
-                                    <MessageBubble
-                                        senderType={message.sender_type}
-                                        text={message.message_text ?? '[An image or file was sent]'}
-                                        time={formatTime(message.created_at)}
-                                    />
-                                </li>
-                            ))}
+                        <ul>
+                            {messages.map((message, index) => {
+                                const previous = messages[index - 1];
+
+                                // a group = messages in a row from the same sender
+                                const isFirstOfGroup =
+                                    !previous || previous.sender_type !== message.sender_type;
+
+                                // wide gap between groups, tight gap inside one
+                                let gapClass = "mt-0.5";
+                                if (index === 0) {
+                                    gapClass = "";
+                                } else if (isFirstOfGroup) {
+                                    gapClass = "mt-3";
+                                }
+
+                                return (
+                                    <li key={message.message_id} className={gapClass}>
+                                        <MessageBubble
+                                            senderType={message.sender_type}
+                                            text={message.message_text ?? '[An image or file was sent]'}
+                                            time={formatTime(message.created_at)}
+                                            showLabel={isFirstOfGroup}
+                                        />
+                                    </li>
+                                );
+                            })}
                         </ul>
                     )}
                 </ChatBox>
