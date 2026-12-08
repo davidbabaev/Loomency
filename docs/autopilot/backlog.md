@@ -30,9 +30,10 @@ A placeholder tool that answers "not available yet"; filled in during Phase 5 (R
 
 ## Awaiting review
 
-### Style the conversation page as a real chat (16b) - branch ai/feat-chat-bubbles
-Customer on the left, agent and employee on the right, chat bubbles, auto-scroll to the newest message.
 
 ## Done
 - 16 Chat page with live streaming
 - 16a Claude Code setup
+
+### Style the conversation page as a real chat (16b) - branch ai/feat-chat-bubbles
+Customer on the left, agent and employee on the right, chat bubbles, auto-scroll to the newest message.
