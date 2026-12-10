@@ -24,3 +24,48 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Thin, theme-aware scrollbar for the chat's message list only (like WhatsApp Web).
+   The thumb color lives in one variable so dark mode only has to swap it. */
+.chat-scrollbar {
+  --scrollbar-thumb: rgb(0 0 0 / 0.2);
+  --scrollbar-thumb-hover: rgb(0 0 0 / 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  .chat-scrollbar {
+    --scrollbar-thumb: rgb(255 255 255 / 0.16);
+    --scrollbar-thumb-hover: rgb(255 255 255 / 0.3);
+  }
+}
+
+/* Chrome, Edge, Safari: exact 6px width and a hover state on the thumb */
+.chat-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: var(--scrollbar-thumb);
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Firefox: no ::-webkit-scrollbar, so use the standard properties.
+   (Chrome ignores ::-webkit-scrollbar when these are set, so keep them Firefox-only.) */
+@supports not selector(::-webkit-scrollbar) {
+  .chat-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  .chat-scrollbar:hover {
+    scrollbar-color: var(--scrollbar-thumb-hover) transparent;
+  }
+}

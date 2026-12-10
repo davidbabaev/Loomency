@@ -15,6 +15,9 @@ export default function ChatBox(
 
     const router = useRouter();
 
+    // nothing to send: an empty box or only spaces (the server still checks this too)
+    const isEmpty = input.trim() === "";
+
     // the scrolling box around the messages, so we can keep it pinned to the bottom
     const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -126,7 +129,7 @@ export default function ChatBox(
         <div className="mt-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-zinc-800">
             <div
                 ref={scrollRef}
-                className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-4 sm:px-4"
+                className="chat-scrollbar min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-4 sm:px-4"
             >
                 {children}
 
@@ -155,8 +158,9 @@ export default function ChatBox(
                         disabled={isRunning}
                     />
                     <button
-                        className="shrink-0 rounded-full bg-indigo-500 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-400 disabled:opacity-50"
-                        disabled={isRunning}
+                        className="shrink-0 rounded-full bg-indigo-500 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-indigo-500"
+                        // a disabled submit button also blocks Enter (implicit form submission)
+                        disabled={isRunning || isEmpty}
                         type="submit"
                     >
                         {isRunning ? "Running..." : "Send"}

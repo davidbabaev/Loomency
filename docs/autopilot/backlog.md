@@ -14,9 +14,6 @@ David moves it to Done after reviewing and merging.
 
 ## Active
 
-### Polish the chatbox UI
-The message list's scrollbar is bright white on the dark page; it should match the theme in both modes. and make it thiner and more transparent to look like in real social media, such as WhatsApp. and Send disabled (looking disabled) while the message box is empty or only spaces.
-
 ### Tool: escalate_to_human (16d)
 Lets the agent hand a conversation to a real employee. Needs design decisions from David first.
 
@@ -32,6 +29,9 @@ A placeholder tool that answers "not available yet"; filled in during Phase 5 (R
 - 17 The 14 test scenarios
 
 ## Awaiting review
+
+### Polish the chatbox UI - branch ai/fix-chat-box-polish
+The message list's scrollbar is bright white on the dark page; it should match the theme in both modes. and make it thiner and more transparent to look like in real social media, such as WhatsApp. and Send disabled (looking disabled) while the message box is empty or only spaces.
 
 
 ## Done
