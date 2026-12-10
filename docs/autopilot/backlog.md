@@ -30,13 +30,14 @@ A placeholder tool that answers "not available yet"; filled in during Phase 5 (R
 
 ## Awaiting review
 
-### Fix agent's bold texts - branch ai/fix-agent-bold-text
-The agent's *bold* text shows as raw asterisks, we need to fix this and show the text as bold css.
 
 
 ## Done
 - 16 Chat page with live streaming
 - 16a Claude Code setup
+
+### Fix agent's bold texts - branch ai/fix-agent-bold-text
+The agent's *bold* text shows as raw asterisks, we need to fix this and show the text as bold css.
 
 ### Style the conversation page as a real chat (16b) - branch ai/feat-chat-bubbles
 Customer on the left, agent and employee on the right, chat bubbles, auto-scroll to the newest message.
