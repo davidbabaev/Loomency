@@ -30,9 +30,6 @@ A placeholder tool that answers "not available yet"; filled in during Phase 5 (R
 
 ## Awaiting review
 
-### Polish the chatbox UI - branch ai/fix-chat-box-polish
-The message list's scrollbar is bright white on the dark page; it should match the theme in both modes. and make it thiner and more transparent to look like in real social media, such as WhatsApp. and Send disabled (looking disabled) while the message box is empty or only spaces.
-
 
 ## Done
 - 16 Chat page with live streaming
@@ -40,3 +37,6 @@ The message list's scrollbar is bright white on the dark page; it should match t
 
 ### Style the conversation page as a real chat (16b) - branch ai/feat-chat-bubbles
 Customer on the left, agent and employee on the right, chat bubbles, auto-scroll to the newest message.
+
+### Polish the chatbox UI - branch ai/fix-chat-box-polish
+The message list's scrollbar is bright white on the dark page; it should match the theme in both modes. and make it thiner and more transparent to look like in real social media, such as WhatsApp. and Send disabled (looking disabled) while the message box is empty or only spaces.
