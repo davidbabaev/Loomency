@@ -1,6 +1,8 @@
 // Shared bubble markup, used by the saved messages (page.tsx, server) and by the
 // live streaming reply (chat-box.tsx, client). One file so both look identical.
 
+import WhatsAppText from "./whatsapp-text";
+
 type MessageBubbleProps = {
     senderType: 'customer' | 'employee' | 'agent';
     text: string;
@@ -29,7 +31,7 @@ export default function MessageBubble({senderType, text, time, showLabel} : Mess
                     </p>
                 )}
                 <p className="text-sm break-words whitespace-pre-wrap">
-                    {text}
+                    <WhatsAppText text={text} />
                 </p>
                 {/* min-h keeps the bubble's height even when there is no time yet */}
                 <p className="mt-1 min-h-4 text-right text-[10px] opacity-60">

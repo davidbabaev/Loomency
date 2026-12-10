@@ -14,9 +14,6 @@ David moves it to Done after reviewing and merging.
 
 ## Active
 
-### Fix agent's bold texts
-The agent's *bold* text shows as raw asterisks, we need to fix this and show the text as bold css.
-
 ### Tool: escalate_to_human (16d)
 Lets the agent hand a conversation to a real employee. Needs design decisions from David first.
 
@@ -32,6 +29,9 @@ A placeholder tool that answers "not available yet"; filled in during Phase 5 (R
 - 17 The 14 test scenarios
 
 ## Awaiting review
+
+### Fix agent's bold texts - branch ai/fix-agent-bold-text
+The agent's *bold* text shows as raw asterisks, we need to fix this and show the text as bold css.
 
 
 ## Done
