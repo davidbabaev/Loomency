@@ -6,6 +6,7 @@ import { ToolContext } from "../agent/tools/tool-context";
 import { AppError, ConflictError, ForbiddenError, NotFoundError } from "../errors";
 import { callClaude, ChatMessage, ContentBlock } from "../llm/claude.client";
 import { createAgentRunRepo, createToolCallRepo, updateAgentRunRepo } from "../repositories/agent-runs.repository";
+import { getBusinessHoursRepo } from "../repositories/business-hours.repository";
 import { getBusinessById } from "../repositories/businesses.repository";
 import { getConversationByIdRepo } from "../repositories/conversations.repository";
 import { getEmployeeByUserId } from "../repositories/employees.repository";
@@ -127,6 +128,7 @@ export async function runAgent(
     if(!business){
         throw new NotFoundError("Business not found");
     }
+    const hours = await getBusinessHoursRepo(businessId)
 
     // const rows = await getMessagesByConversationIdRepo(conversationId, businessId);
     const recentRows = await getRecentMessagesRepo(
@@ -149,7 +151,7 @@ export async function runAgent(
         throw new ConflictError("Nothing to reply to: the last message is not from the customer");
     }
 
-    const systemPrompt = buildSystemPrompt(business);
+    const systemPrompt = buildSystemPrompt(business, hours);
     const context = {businessId, customerId: conversation.customer_id};
 
 

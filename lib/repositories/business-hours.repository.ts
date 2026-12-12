@@ -13,3 +13,10 @@ export async function getBusinessHoursForDayRepo(business_id: number, day: DayOf
         .limit(1);
     return result[0];
 }
+
+export async function getBusinessHoursRepo(business_id: number) {
+    return await db
+        .select()
+        .from(businessHours)
+        .where(eq(businessHours.business_id, business_id));
+}
