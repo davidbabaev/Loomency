@@ -49,7 +49,7 @@ docs/                      decisions.md, roadmap.md, security.md
   - route handler: `app/api/conversations/[id]/messages/route.ts`
   - service: `lib/services/messages.service.ts`
   - repository: `lib/repositories/messages.repository.ts`
-  - agent tool: `lib/agent/tools/get-opening-hours.ts` (Zod rule → `z.toJSONSchema` card → run function → registry entry)
+  - agent tool: `lib/agent/tools/get-customer-profile.ts` (card → run function → registry entry)
   - server page + client component + server action: `app/dashboard/conversations/[id]/`
 - Small, single-responsibility files.
 
