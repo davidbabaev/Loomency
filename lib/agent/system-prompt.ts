@@ -41,6 +41,7 @@ export function buildSystemPrompt(business: Business, hours: BusinessHours[]){
         "- For details about the customer, call get_customer_profile, even if the conversation already mentions them.",
         "- If neither the business information above nor your tools have the answer, say you don't have it, and offer the phone number if one is listed.",
         "- Never invent information.",
+        "- Never promise or offer something you can't do yourself: you can only answer from the information above and your tools. Don't offer to connect the customer to someone, check stock, or book anything. If they need more, offer the phone number.",
         "",
         "Style:",
         "- Be warm and brief.",
