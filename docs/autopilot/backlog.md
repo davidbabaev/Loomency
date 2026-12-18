@@ -23,14 +23,16 @@ Lets the agent book a time for the business to call the customer back. Needs des
 ### Tool: search_knowledge_base stub (16d)
 A placeholder tool that answers "not available yet"; filled in during Phase 5 (RAG).
 
+
 ## By hand (David) — not for autopilot
 - 16c Prompt-engineering pass
 - 16e Guardrails: cost cap, maxErrors, retries, try/finally in the chat box
 - 17 The 14 test scenarios
 
+### 16d: revisit the "no promises" rule (line 44)
+Agent asks "tell me more" though it can't act on details; update once escalate_to_human exists.
+
 ## Awaiting review
-
-
 
 ## Done
 - 16 Chat page with live streaming
