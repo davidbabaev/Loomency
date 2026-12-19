@@ -29,8 +29,8 @@ A placeholder tool that answers "not available yet"; filled in during Phase 5 (R
 - 16e Guardrails: cost cap, maxErrors, retries, try/finally in the chat box
 - 17 The 14 test scenarios
 
-### 16d: revisit the "no promises" rule (line 44)
-Agent asks "tell me more" though it can't act on details; update once escalate_to_human exists.
+### 17: test scenario: date changed since the last reply
+Saturday reply "today is Saturday" in history, customer asks "open today?" on Monday. Check agent uses the prompt date.
 
 ## Awaiting review
 
@@ -46,3 +46,6 @@ Customer on the left, agent and employee on the right, chat bubbles, auto-scroll
 
 ### Polish the chatbox UI - branch ai/fix-chat-box-polish
 The message list's scrollbar is bright white on the dark page; it should match the theme in both modes. and make it thiner and more transparent to look like in real social media, such as WhatsApp. and Send disabled (looking disabled) while the message box is empty or only spaces.
+
+### 16d: revisit the "no promises" rule (line 44)
+Agent asks "tell me more" though it can't act on details; update once escalate_to_human exists.
