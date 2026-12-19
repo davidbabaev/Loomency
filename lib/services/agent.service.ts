@@ -129,6 +129,7 @@ export async function runAgent(
         throw new NotFoundError("Business not found");
     }
     const hours = await getBusinessHoursRepo(businessId)
+    const currentTime = new Date();
 
     // const rows = await getMessagesByConversationIdRepo(conversationId, businessId);
     const recentRows = await getRecentMessagesRepo(
@@ -151,7 +152,9 @@ export async function runAgent(
         throw new ConflictError("Nothing to reply to: the last message is not from the customer");
     }
 
-    const systemPrompt = buildSystemPrompt(business, hours);
+    const systemPrompt = buildSystemPrompt(business, hours, currentTime);
+    // console.log("SYSTEM PROMPT:\n", systemPrompt);
+    
     const context = {businessId, customerId: conversation.customer_id};
 
 

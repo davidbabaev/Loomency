@@ -20,7 +20,37 @@ function formatOpeningHours(hours: BusinessHours[]) :string[] {
     })
 }
 
-export function buildSystemPrompt(business: Business, hours: BusinessHours[]){
+
+// 1. what goes in? what does does this function need, to do its job? 
+
+// 2. what comes out? what exactly should I get back?
+// I think I should get back a full date of now, the full current time, hour and day and date.
+// Hint: one string like "Saturday, December 19, 2026 at 15:45"
+
+// 3. How do I gt from input to output? is there somthing built-it or already in my project, that does this?
+
+// 4. Is there a similar function I can copy the shape from?
+
+// 5. Where will it be called? who uses this and how will the result be placed?
+
+function formatCurrentDate(currentDate: Date) : string{
+    // remove [] = you want one sentense, not list of lines.
+
+        return currentDate.toLocaleString('en-US', {
+            timeZone: "Asia/Jerusalem",
+            weekday: 'long', // Saturday
+            year: 'numeric', // 2026
+            month: 'long', // December
+            day: 'numeric', // 19
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+        });
+
+        // const fullTime = `${currentDate.getDay()}, ${month}, `
+}
+
+export function buildSystemPrompt(business: Business, hours: BusinessHours[], currentTime: Date){
     const name = business.business_name ?? "this business";
 
     return [
@@ -32,12 +62,14 @@ export function buildSystemPrompt(business: Business, hours: BusinessHours[]){
         `- Address: ${business.address ?? "Not available"}`,
         `- Phone: ${business.phone_number ?? "Not available"}`,
         `- Country: ${business.country ?? "Not available"}`,
+        `- Current date and time in Israel: ${formatCurrentDate(currentTime)}`,
         "- Opening hours:",
         ...formatOpeningHours(hours),
         "",
         "How to answer questions about facts:",
         "- Customer details can change at any time, so your earlier replies in this conversation may be out of date.",
         "- For opening hours, use only the list under Business information. It is loaded fresh for every message, so it is always more up to date than your earlier replies. If a day says not set, say you don't have the hours for that day; never guess.",
+        "- The current date and time under Business information is the business's local time. Use it for words like today, now, tomorrow, and this weekend. Never ask the customer what day or time it is.",
         "- For details about the customer, call get_customer_profile, even if the conversation already mentions them.",
         "- If neither the business information above nor your tools have the answer, say you don't have it, and offer the phone number if one is listed.",
         "- Never invent information.",
