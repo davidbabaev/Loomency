@@ -23,20 +23,22 @@ Lets the agent book a time for the business to call the customer back. Needs des
 ### Tool: search_knowledge_base stub (16d)
 A placeholder tool that answers "not available yet"; filled in during Phase 5 (RAG).
 
-
 ## By hand (David) — not for autopilot
-- 16c Prompt-engineering pass
 - 16e Guardrails: cost cap, maxErrors, retries, try/finally in the chat box
 - 17 The 14 test scenarios
 
 ### 17: test scenario: date changed since the last reply
 Saturday reply "today is Saturday" in history, customer asks "open today?" on Monday. Check agent uses the prompt date.
 
+### 16d: revisit the "no promises" rule (line 44)
+Agent asks "tell me more" though it can't act on details; update once escalate_to_human exists.
+
 ## Awaiting review
 
 ## Done
 - 16 Chat page with live streaming
 - 16a Claude Code setup
+- 16c Prompt-engineering pass
 
 ### Fix agent's bold texts - branch ai/fix-agent-bold-text
 The agent's *bold* text shows as raw asterisks, we need to fix this and show the text as bold css.
@@ -47,5 +49,3 @@ Customer on the left, agent and employee on the right, chat bubbles, auto-scroll
 ### Polish the chatbox UI - branch ai/fix-chat-box-polish
 The message list's scrollbar is bright white on the dark page; it should match the theme in both modes. and make it thiner and more transparent to look like in real social media, such as WhatsApp. and Send disabled (looking disabled) while the message box is empty or only spaces.
 
-### 16d: revisit the "no promises" rule (line 44)
-Agent asks "tell me more" though it can't act on details; update once escalate_to_human exists.

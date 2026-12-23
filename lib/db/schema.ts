@@ -13,6 +13,7 @@ export const dayOfWeekEnum = pgEnum('day_of_week', [
     'friday',
     'saturday',
 ]);
+export const conversationStatusEnum = pgEnum('conversation_status', ['agent', 'human'])
 
 export type DayOfWeek = (typeof dayOfWeekEnum.enumValues)[number];
 
@@ -52,6 +53,7 @@ export const conversations = pgTable("conversations", {
     business_id: integer().references(() => businesses.business_id).notNull(),
     conversation_id: integer().primaryKey().generatedAlwaysAsIdentity(),
     created_at: timestamp().defaultNow(),
+    status: conversationStatusEnum().notNull().default('agent'),
 })
 
 export const messages = pgTable("messages", {
