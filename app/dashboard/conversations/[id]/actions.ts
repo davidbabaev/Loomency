@@ -15,7 +15,12 @@ const TestMessageSchama = z.object({
 
 type ActionResult = {ok: true} | {ok: false; error: string};
 
-export async function sendTestMessage(conversationId: number, text: string) : Promise<ActionResult>{
+export async function sendTestMessage(
+    conversationId: number, 
+    text: string
+) 
+    : Promise<ActionResult>
+{
     const parsed = TestMessageSchama.safeParse({conversationId, text});
     if(!parsed.success){
         console.error("Invalid test message:", parsed.error.issues)
