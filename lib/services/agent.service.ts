@@ -131,7 +131,6 @@ export async function runAgent(
     const hours = await getBusinessHoursRepo(businessId)
     const currentTime = new Date();
 
-    // const rows = await getMessagesByConversationIdRepo(conversationId, businessId);
     const recentRows = await getRecentMessagesRepo(
         conversationId,
         businessId,
@@ -155,7 +154,7 @@ export async function runAgent(
     const systemPrompt = buildSystemPrompt(business, hours, currentTime);
     // console.log("SYSTEM PROMPT:\n", systemPrompt);
     
-    const context = {businessId, customerId: conversation.customer_id};
+    const context = {businessId, customerId: conversation.customer_id, conversationId};
 
 
     const run = await createAgentRunRepo({
