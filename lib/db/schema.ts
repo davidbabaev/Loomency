@@ -15,8 +15,10 @@ export const dayOfWeekEnum = pgEnum('day_of_week', [
 ]);
 export const conversationStatusEnum = pgEnum('conversation_status', ['agent', 'human'])
 
+
 export type DayOfWeek = (typeof dayOfWeekEnum.enumValues)[number];
-export type ConversationStatus = (typeof conversationStatusEnum.enumValues)[number]
+export type ConversationStatus = (typeof conversationStatusEnum.enumValues)[number];
+// typeof means "give me the TypeScript type of this value," not the value itself,. the type of that list is "an array that holds exactly 'agent' and 'human"
 
 export const businesses = pgTable("businesses", {
     business_id: integer().primaryKey().generatedAlwaysAsIdentity(),

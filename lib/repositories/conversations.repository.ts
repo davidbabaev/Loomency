@@ -1,7 +1,7 @@
 // repository - the storekeeper 
 
 import {db} from "@/lib/db"
-import {conversations} from "@/lib/db/schema"
+import {conversations, ConversationStatus} from "@/lib/db/schema"
 import { eq, and } from "drizzle-orm"
 
 export async function getAllConversations(business_id: number) {
@@ -34,4 +34,22 @@ export async function insertConversation(
         .values(data)
         .returning();
     return result[0];
+}
+
+export async function updateConversationStatusRepo(
+    conversationId: number,
+    business_id: number, 
+    status: ConversationStatus
+){
+    const result = await db
+        .update(conversations)
+        .set({status})
+        .where(and(
+            eq(conversations.business_id, business_id),
+            eq(conversations.conversation_id, conversationId)
+        ))
+        .returning();
+    
+    // returning gives back an array. so we need to use result[0] 
+    return result[0]
 }
