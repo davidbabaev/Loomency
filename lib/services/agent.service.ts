@@ -124,6 +124,10 @@ export async function runAgent(
         throw new AppError("Conversation has no customer", 400)
     }
 
+    if(conversation.status === "human"){
+        throw new ConflictError("A person from the team is handling this conversation");
+    }
+
     const business = await getBusinessById(businessId);
     if(!business){
         throw new NotFoundError("Business not found");
