@@ -1,4 +1,8 @@
 import { ToolCard } from "@/lib/llm/claude.client";
+import z from "zod";
+import { ToolContext } from "./tool-context";
+import { AppError, NotFoundError } from "@/lib/errors";
+import { updateConversationStatusRepo } from "@/lib/repositories/conversations.repository";
 
 export const escalateToHumanCard: ToolCard = {
     name: 'escalate_to_human',
@@ -20,4 +24,34 @@ export const escalateToHumanCard: ToolCard = {
         },
         required: ['reason', 'summary'],
     }
+}
+
+const EscalateInputSchema = z.object({
+    reason: z.string().trim().min(1).max(500),
+    summary: z.string().trim().min(1).max(2000)
+});
+
+export async function escalateToHuman(input: unknown ,context: ToolContext,) : Promise<string> {
+    
+    const parsed = EscalateInputSchema.safeParse(input); 
+
+    if(!parsed.success){
+        throw new AppError('Invalid input: send a short reason and summary', 400)
+    }
+
+    const update = await updateConversationStatusRepo(
+        context.conversationId,
+        context.businessId,
+        "human"
+    );
+
+    if(!update){
+        throw new NotFoundError('Conversation not found')
+    }
+
+    return JSON.stringify({
+        escalated: true,
+        reason: parsed.data.reason,
+        summary: parsed.data.summary
+    });
 }
