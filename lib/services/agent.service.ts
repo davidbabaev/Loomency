@@ -125,7 +125,7 @@ export async function runAgent(
     }
 
     if(conversation.status === "human"){
-        throw new ConflictError("A person from the team is handling this conversation");
+        throw new ConflictError("A person from the team is handling this conversation")
     }
 
     const business = await getBusinessById(businessId);

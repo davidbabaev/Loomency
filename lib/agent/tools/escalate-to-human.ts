@@ -36,7 +36,7 @@ export async function escalateToHuman(input: unknown ,context: ToolContext,) : P
     const parsed = EscalateInputSchema.safeParse(input); 
 
     if(!parsed.success){
-        throw new AppError('Invalid input: send a short reason and summary', 400)
+        throw new AppError('Invalid input: send a short reason and summary', 400);
     }
 
     const update = await updateConversationStatusRepo(
